@@ -1,0 +1,57 @@
+# Neowiz 工作区协作与版本更新总指南
+
+本仓库对应本地工作区根目录 `F:\Neowiz`（远程：`https://github.com/LLsetnow/neowiz`），作为 Brown Dust 2（棕色尘埃 2）各独立子仓库与游戏版本更新流程的总入口。
+
+## 目录与仓库边界
+
+- 本仓库采用白名单 `.gitignore`，**只跟踪**根目录的 `.gitignore`、`.gitattributes`、`README.md`、`AGENTS.md` 与官方游戏下载器 `BD2StarterSetup.exe`。
+- `Browndust2/`、`mods/`、`releases/` 以及各子仓库（`BrownDustX/`、`Brown-Dust-2-Asset/`、`BD2ModManager/`、`BD2ModPreview/`、`modder/`）均为独立目录或独立 Git 仓库，切勿纳入本仓库跟踪。
+
+## 每次游戏版本更新的标准流程
+
+每次 BrownDust2 发布新版本后，按以下依赖顺序依次完成更新，每一步以对应子仓库的维护文档为准：
+
+### 0. 更新独立 PC 游戏客户端
+
+- 运行本仓库根目录的 [BD2StarterSetup.exe](./BD2StarterSetup.exe)，将官方独立 PC 客户端更新到 `F:\Neowiz\Browndust2\BrownDust2_10000002`。
+- 更新完成后先启动一次游戏并进入相关页面/语言包，确保最新 Addressables `catalog` 与缓存已落盘，再关闭游戏进行后续解包与插件适配。
+
+### 1. 更新 `BrownDustX`（BepInEx 模组加载插件）
+
+- 本地文档：[BrownDustX/docs/game-update-guide.md](./BrownDustX/docs/game-update-guide.md)
+- 云端文档：https://github.com/LLsetnow/BrownDustX/blob/main/docs/game-update-guide.md
+- 核心事项：
+  1. 确认新游戏版本与 `Assembly-CSharp.dll` 混淆符号是否变化；优先同步社区新版，或在社区未发版时使用 `BrownDustX/tools/Port.cs` 基于上一版 DLL 迁移。
+  2. 同步更新 DLL 的 Windows PE `FileVersion`、`AssemblyVersion` 与 `BepInEx/plugins/BrownDustX/version.txt`（BD2ModManager 通过 Windows `FileVersion` 判定版本）。
+  3. 实测 `BepInEx/LogOutput.log` 钩子加载无报错后，运行 `BrownDustX/scripts/package.ps1` 打包 `BrownDustX-<version>.zip` 并发布正式版 GitHub Release，供 BD2ModManager「从 GitHub 安装」拉取。
+
+### 2. 更新 `Brown-Dust-2-Asset`（美术素材、音频与目录清单）
+
+- 本地文档：[Brown-Dust-2-Asset/docs/game-update-asset-refresh-guide.md](./Brown-Dust-2-Asset/docs/game-update-asset-refresh-guide.md)
+- 云端文档：https://github.com/LLsetnow/Brown-Dust-2-Asset/blob/master/docs/game-update-asset-refresh-guide.md
+- 配套专题文档：
+  - 运行时目录清单：[Brown-Dust-2-Asset/docs/runtime-catalogs.md](./Brown-Dust-2-Asset/docs/runtime-catalogs.md)
+  - 约会 Prefab 解包：[Brown-Dust-2-Asset/docs/dating-prefab-unpack.md](./Brown-Dust-2-Asset/docs/dating-prefab-unpack.md)
+  - 约会表与原生入口插件：[Brown-Dust-2-Asset/docs/dating-native-entries-unpack-and-plugin.md](./Brown-Dust-2-Asset/docs/dating-native-entries-unpack-and-plugin.md)
+  - 立绘与技能音频解包：[Brown-Dust-2-Asset/docs/character-illustration-skill-audio-unpack.md](./Brown-Dust-2-Asset/docs/character-illustration-skill-audio-unpack.md)
+- 核心事项：
+  1. 按当期 Addressables `catalog` 与设计表解包新增/变动角色立绘、头像、Spine、背景、约会场景 JSON 及音频。
+  2. 导出 ModPreview 可读技能演出视觉时间轴、动态背景与带 `visualSignature` 的播放音频清单，并在 `modpreview.json` 登记修订号。
+  3. 更新 `characters.json`（含 `dating` 与服装行 `dating_id`）、`modmanager.json`、`modpreview.json` 并运行 `scripts/update-catalog-manifest.mjs` 重建 `catalog-manifest.json` SHA-256 清单后发布。
+
+### 3. 更新 `BD2ModManager`（皮肤映射、约会互动与内置插件）
+
+- 本地文档：[BD2ModManager/docs/game-update-modmanager-guide.md](./BD2ModManager/docs/game-update-modmanager-guide.md)
+- 云端文档：https://github.com/LLsetnow/BD2ModManager/blob/main/docs/game-update-modmanager-guide.md
+- 协作与发版规则：[BD2ModManager/AGENTS.md](./BD2ModManager/AGENTS.md)
+- 核心事项：
+  1. 以 `Brown-Dust-2-Asset` 已确认的数据为输入，同步 `src-tauri/data/`（`characters.json`、`modmanager.json`），并按需更新 `costume-skins-default.json` 默认皮肤映射。
+  2. 针对目标客户端 `F:\Neowiz\Browndust2\BrownDust2_10000002` 验证 `BD2PreviewInteractions`（特别检查 `SpineInteractionActionController` 原生约会奖励钩子混淆名）与 `BD2CostumeSkins` 兼容性，重建插件并运行 C# / Rust 回归测试。
+  3. 需要发版时在独立 Git worktree 中开发、通过 PR 合并到 `main`（带 `[skip ci]`），**在本地构建**并签名 Windows x64 安装包（NSIS、MSI、`.sig`）、便携版与 `latest.json`，直接上传 GitHub Release 并校验 `releases/latest/download/latest.json` 可访问且签名有效。
+
+## 验收清单
+
+- [ ] 游戏客户端已通过 `BD2StarterSetup.exe` 更新至目标版本，并完成首次启动缓存刷新。
+- [ ] `BrownDustX` 新版已在客户端实测加载且已发布 `LLsetnow/BrownDustX` GitHub Release。
+- [ ] `Brown-Dust-2-Asset` 已更新素材、目录 JSON 与 `catalog-manifest.json` 并推送。
+- [ ] `BD2ModManager` 已同步皮肤映射、约会互动与插件钩子，完成本地构建与发布校验（如需要发版）。

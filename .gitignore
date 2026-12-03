@@ -1,0 +1,8 @@
+# Whitelist mode: F:\Neowiz is the local workspace root containing game installs,
+# mods, releases, and independent child repositories. Track only root docs and updater.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!AGENTS.md
+!BD2StarterSetup.exe

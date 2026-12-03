@@ -1,2 +1,5 @@
-mods/dating-interaction-configs/** -text
+.gitignore text eol=lf
+.gitattributes text eol=lf
 README.md text eol=lf
+AGENTS.md text eol=lf
+BD2StarterSetup.exe binary
