@@ -7,6 +7,7 @@ Brown Dust 2（棕色尘埃 2）相关工具、资源仓库与约会互动配置
 | 仓库 | 用途 |
 | --- | --- |
 | [BD2ModManager](https://github.com/LLsetnow/BD2ModManager) | Mod 管理、预览与同步工具。 |
+| [BrownDustX](https://github.com/LLsetnow/BrownDustX) | Brown Dust 2 PC 客户端 BepInEx 模组加载插件分发与版本适配。 |
 | [BD2ModPreview](https://github.com/LLsetnow/BD2ModPreview) | Spine 动画与 Mod 预览工具。 |
 | [BD2Modder](https://github.com/LLsetnow/BD2Modder) | Windows 上的 Spine Mod 图集编辑器，支持贴图替换与 Mod 导出。 |
 | [Brown-Dust-2-Asset](https://github.com/LLsetnow/Brown-Dust-2-Asset/tree/master) | Brown Dust 2 美术素材与约会音频，音频位于 `audio/dating`。 |
