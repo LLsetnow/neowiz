@@ -5,7 +5,7 @@
 ## 目录与仓库边界
 
 - 本仓库采用白名单 `.gitignore`，**只跟踪**根目录的 `.gitignore`、`.gitattributes`、`README.md`、`AGENTS.md` 与官方游戏下载器 `BD2StarterSetup.exe`。
-- `Browndust2/`、`mods/`、`releases/` 以及各子仓库（`BrownDustX/`、`Brown-Dust-2-Asset/`、`BD2ModManager/`、`BD2ModPreview/`、`modder/`）均为独立目录或独立 Git 仓库，切勿纳入本仓库跟踪。
+- `Browndust2/`、`mods/`、`releases/` 以及各子仓库（`BrownDustPlugin/`、`Brown-Dust-2-Asset/`、`BD2ModManager/`、`BD2ModPreview/`、`modder/`）均为独立目录或独立 Git 仓库，切勿纳入本仓库跟踪。
 
 ## 每次游戏版本更新的标准流程
 
@@ -16,14 +16,17 @@
 - 运行本仓库根目录的 [BD2StarterSetup.exe](./BD2StarterSetup.exe)，将官方独立 PC 客户端更新到 `F:\Neowiz\Browndust2\BrownDust2_10000002`。
 - 更新完成后先启动一次游戏并进入相关页面/语言包，确保最新 Addressables `catalog` 与缓存已落盘，再关闭游戏进行后续解包与插件适配。
 
-### 1. 更新 `BrownDustX`（BepInEx 模组加载插件）
+### 1. 更新 `BrownDustPlugin`（统一维护全部 3 个游戏内插件）
 
-- 本地文档：[BrownDustX/docs/game-update-guide.md](./BrownDustX/docs/game-update-guide.md)
-- 云端文档：https://github.com/LLsetnow/BrownDustX/blob/main/docs/game-update-guide.md
+- 本地文档：[BrownDustPlugin/README.md](./BrownDustPlugin/README.md)、[BrownDustPlugin/plugins/BrownDustX/docs/game-update-guide.md](./BrownDustPlugin/plugins/BrownDustX/docs/game-update-guide.md)
+- 云端文档：https://github.com/LLsetnow/BrownDustPlugin/blob/main/README.md
+- 包含的 3 个插件：
+  - `plugins/BrownDustX`：BepInEx 模组加载插件（标签 `v<版本>`，标记为仓库 Latest Release）。
+  - `plugins/BD2PreviewInteractions`：约会互动插件（标签 `dating-v<版本>`，`--latest=false`）。
+  - `plugins/BD2CostumeSkins`：服装皮肤映射插件（标签 `skins-v<版本>`，`--latest=false`，内置 `costume-skins-default.json`）。
 - 核心事项：
-  1. 确认新游戏版本与 `Assembly-CSharp.dll` 混淆符号是否变化；优先同步社区新版，或在社区未发版时使用 `BrownDustX/tools/Port.cs` 基于上一版 DLL 迁移。
-  2. 同步更新 DLL 的 Windows PE `FileVersion`、`AssemblyVersion` 与 `BepInEx/plugins/BrownDustX/version.txt`（BD2ModManager 通过 Windows `FileVersion` 判定版本）。
-  3. 实测 `BepInEx/LogOutput.log` 钩子加载无报错后，运行 `BrownDustX/scripts/package.ps1` 打包 `BrownDustX-<version>.zip` 并发布正式版 GitHub Release，供 BD2ModManager「从 GitHub 安装」拉取。
+  1. **BrownDustX**：确认新游戏版本与 `Assembly-CSharp.dll` 混淆符号是否变化；优先同步社区新版，或在社区未发版时使用 `plugins/BrownDustX/tools/Port.cs` 迁移。同步更新 DLL 的 Windows PE `FileVersion`、`AssemblyVersion` 与 `version.txt`，实测 `BepInEx/LogOutput.log` 无报错后运行 `plugins/BrownDustX/scripts/package.ps1` 打包并发布 `v<版本>` Release。
+  2. **BD2PreviewInteractions / BD2CostumeSkins**：在目标客户端验证约会奖励钩子与皮肤映射兼容性，更新 `plugin-versions.json` 及对应插件版本号，使用 `scripts/package-plugin.ps1` 打包并用与 `plugin-signing.pub` 匹配的密钥签名（`.sig`）后上传至对应 Release。
 
 ### 2. 更新 `Brown-Dust-2-Asset`（美术素材、音频与目录清单）
 
@@ -52,6 +55,6 @@
 ## 验收清单
 
 - [ ] 游戏客户端已通过 `BD2StarterSetup.exe` 更新至目标版本，并完成首次启动缓存刷新。
-- [ ] `BrownDustX` 新版已在客户端实测加载且已发布 `LLsetnow/BrownDustX` GitHub Release。
+- [ ] `BrownDustPlugin` 中的 `BrownDustX`（以及按需更新的 `BD2PreviewInteractions`、`BD2CostumeSkins`）已在客户端实测加载并发布至 `LLsetnow/BrownDustPlugin` GitHub Release。
 - [ ] `Brown-Dust-2-Asset` 已更新素材、目录 JSON 与 `catalog-manifest.json` 并推送。
 - [ ] `BD2ModManager` 已同步皮肤映射、约会互动与插件钩子，完成本地构建与发布校验（如需要发版）。
