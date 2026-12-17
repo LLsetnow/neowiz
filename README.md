@@ -6,7 +6,7 @@ Brown Dust 2（棕色尘埃 2）相关工具、资源仓库、游戏更新器与
 
 | 仓库 | 用途 | 版本更新文档 |
 | --- | --- | --- |
-| [BD2ModManager](https://github.com/LLsetnow/BD2ModManager) | Mod 管理、预览、同步、皮肤映射与约会互动管理工具。 | [维护指南](https://github.com/LLsetnow/BD2ModManager/blob/main/docs/game-update-modmanager-guide.md) |
+| [BD2ModManager](https://github.com/LLsetnow/BD2ModManager) | Mod 管理、预览、同步、皮肤映射、约会互动管理，以及内置的游戏客户端与资源更新工具。 | [维护指南](https://github.com/LLsetnow/BD2ModManager/blob/main/docs/game-update-modmanager-guide.md) |
 | [BrownDustPlugin](https://github.com/LLsetnow/BrownDustPlugin) | Brown Dust 2 全部 3 个游戏内 BepInEx 插件的统一维护与签名分发仓库（`BrownDustX`、`BD2PreviewInteractions`、`BD2CostumeSkins`）。 | [仓库说明](https://github.com/LLsetnow/BrownDustPlugin/blob/main/README.md) / [BrownDustX 指南](https://github.com/LLsetnow/BrownDustPlugin/blob/main/plugins/BrownDustX/docs/game-update-guide.md) |
 | [Brown-Dust-2-Asset](https://github.com/LLsetnow/Brown-Dust-2-Asset/tree/master) | Brown Dust 2 美术素材、技能演出时间轴与约会音频（约会场景与音频位于 `audio/dating`）。 | [刷新指南](https://github.com/LLsetnow/Brown-Dust-2-Asset/blob/master/docs/game-update-asset-refresh-guide.md) |
 | [BD2ModPreview](https://github.com/LLsetnow/BD2ModPreview) | Spine 动画与 Mod 预览工具。 | — |
@@ -26,9 +26,12 @@ Brown Dust 2（棕色尘埃 2）相关工具、资源仓库、游戏更新器与
 
 各项目的安装方法、使用说明和许可条款，请查看对应仓库。`Brown-Dust-2-Asset` 条目指向本账号维护的 fork；其上游由 [bruhnn](https://github.com/bruhnn) 独立维护。
 
-## 游戏下载器 / 更新器
+## 游戏客户端与资源更新
 
-- [BD2StarterSetup.exe](./BD2StarterSetup.exe)：官方独立 PC 客户端下载器 / 更新器，用于将游戏安装或更新至 `F:\Neowiz\Browndust2\BrownDust2_10000002`。
+- **日常更新（推荐）**：直接打开 `BD2ModManager`，进入 **「设置 → 更新」→「游戏客户端与资源更新」**：
+  - **游戏客户端**：关闭游戏和启动器后检查并应用官方完整包更新（自动备份原文件至 `F:\Neowiz\Browndust2\.bd2-backups\` 并同步注册表版本，支持独立 PC 版 `10000002` 与 Google Play 版 `10000001`）。
+  - **游戏内资源**：客户端升级后先启动游戏到下载确认页刷新资源目录并退出，再回到同一面板将 **「配音语言」设为「全部配音（日语 + 韩语）」** 并点击「补齐资源」，多线程续传并 MD5 校验全部缺失的共享资源与日/韩双语配音 Unity 资源包到共享缓存 `F:\Gamfs_BrownDust II`。
+- **首次安装 / 备用安装器**：[BD2StarterSetup.exe](./BD2StarterSetup.exe)（官方独立 PC 安装器，安装路径 `F:\Neowiz\Browndust2\BrownDust2_10000002`）。
 
 ## 每次游戏版本更新流程
 
