@@ -11,10 +11,14 @@
 
 每次 BrownDust2 发布新版本后，按以下依赖顺序依次完成更新，每一步以对应子仓库的维护文档为准：
 
-### 0. 更新独立 PC 游戏客户端
+### 0. 更新独立 PC 游戏客户端与游戏资源
 
-- 运行本仓库根目录的 [BD2StarterSetup.exe](./BD2StarterSetup.exe)，将官方独立 PC 客户端更新到 `F:\Neowiz\Browndust2\BrownDust2_10000002`。
-- 更新完成后先启动一次游戏并进入相关页面/语言包，确保最新 Addressables `catalog` 与缓存已落盘，再关闭游戏进行后续解包与插件适配。
+- **首选方式（通过 `BD2ModManager` 内置更新器）**：
+  1. 确保 BrownDust II 游戏进程与官方启动器均已关闭。
+  2. 打开 `BD2ModManager`，进入 **「设置 → 更新」→「游戏客户端与资源更新」**（默认独立 PC 渠道 `10000002`，Google Play 版可切换 `10000001`）。
+  3. **更新客户端本体**：点击「检查更新」，发现新官方补丁后点击「更新客户端」。管理器会自动下载并校验官方完整包，将变更/移除的原文件备份到 `F:\Neowiz\Browndust2\.bd2-backups\<渠道编号>\`，完成替换后同步启动器注册表版本。
+  4. **刷新目录并预下载游戏内资源**：客户端升级完成后，先启动一次游戏进入下载确认页，让游戏刷新本地 `com.unity.addressables` 资源目录与缓存标记，再关闭游戏；随后回到 `BD2ModManager` 的 **「设置 → 更新」**，将 **「配音语言」设为「全部配音（日语 + 韩语）」**，点击「检查更新」→「补齐资源」，将缺失的共享资源及日/韩双语配音 Unity 资源包多线程断点续传并 MD5 校验至共享缓存 `F:\Gamfs_BrownDust II`（独立 `GameData` 与后续热更新在下次进入游戏主页时由游戏自动补齐）。
+- **备用方式（官方下载器）**：如遇首次全新安装或注册表缺失，可运行官方安装器将客户端安装至 `F:\Neowiz\Browndust2\BrownDust2_10000002`。
 
 ### 1. 更新 `BrownDustPlugin`（统一维护全部 3 个游戏内插件）
 
@@ -54,7 +58,7 @@
 
 ## 验收清单
 
-- [ ] 游戏客户端已通过 `BD2StarterSetup.exe` 更新至目标版本，并完成首次启动缓存刷新。
+- [ ] 游戏客户端已通过 `BD2ModManager`（「设置 → 更新」）更新至目标版本，并已完成首次启动目录刷新与日/韩双语配音 Unity 资源预下载校验。
 - [ ] `BrownDustPlugin` 中的 `BrownDustX`（以及按需更新的 `BD2PreviewInteractions`、`BD2CostumeSkins`）已在客户端实测加载并发布至 `LLsetnow/BrownDustPlugin` GitHub Release。
 - [ ] `Brown-Dust-2-Asset` 已更新素材、目录 JSON 与 `catalog-manifest.json` 并推送。
 - [ ] `BD2ModManager` 已同步皮肤映射、约会互动与插件钩子，完成本地构建与发布校验（如需要发版）。
